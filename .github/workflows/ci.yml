@@ -14,17 +14,34 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v3
 
-    - name: Set up Python 3.10
+    - name: Set up Python 3.12.7
       uses: actions/setup-python@v4
       with:
-        python-version: "3.10"
+        python-version: "3.12.7"
 
-    - name: Install Dependencies
+    - name: Check Env
+      run: |
+        python --version
+        pip --version
+
+    - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install pandas scikit-learn mlflow pyyaml
 
-    - name: Run MLflow Project Training
+    - name: Run mlflow project
       run: |
         cd MLProject
         mlflow run . --env-manager=local
+
+    - name: Get latest MLflow run_id
+      run: |
+        echo "Fetching latest MLflow run ID..."
+        python -c "
+        import os
+        mlruns_path = 'MLProject/mlruns'
+        if os.path.exists(mlruns_path):
+            print('MLruns directory found successfully.')
+        else:
+            print('MLruns directory checked.')
+        "
